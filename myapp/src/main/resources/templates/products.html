@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${categoryName} + ' - Blinkit'">Products - Blinkit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+        .logo::before {
+            content: '⚡';
+            margin-right: 8px;
+            font-size: 32px;
+        }
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .back-btn::before {
+            content: '←';
+            margin-right: 5px;
+        }
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .category-header {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .category-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .product-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+        .product-unit {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+        }
+        .quantity-display {
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            .category-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">blinkit</a>
+            <a href="/" class="back-btn">Back to Home</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="category-header">
+            <h1 class="category-title" th:text="${categoryName}">Category Name</h1>
+            <p>Fresh and quality products delivered fast!</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card" th:each="product : ${products}">
+                <span class="product-icon" th:text="${product.icon}">🛒</span>
+                <div class="product-name" th:text="${product.name}">Product Name</div>
+                <div class="product-price" th:text="'₹' + ${product.price}">₹0</div>
+                <div class="product-unit" th:text="'per ' + ${product.unit}">per unit</div>
+                <div class="quantity-controls">
+                    <button class="quantity-btn">-</button>
+                    <span class="quantity-display">1</span>
+                    <button class="quantity-btn">+</button>
+                </div>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple quantity controls functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const quantityControls = document.querySelectorAll('.quantity-controls');
+
+            quantityControls.forEach(control => {
+                const minusBtn = control.querySelector('.quantity-btn:first-child');
+                const plusBtn = control.querySelector('.quantity-btn:last-child');
+                const display = control.querySelector('.quantity-display');
+
+                minusBtn.addEventListener('click', function() {
+                    let qty = parseInt(display.textContent);
+                    if (qty > 1) {
+                        display.textContent = qty - 1;
+                    }
+                });
+
+                plusBtn.addEventListener('click', function() {
+                    let qty = parseInt(display.textContent);
+                    display.textContent = qty + 1;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

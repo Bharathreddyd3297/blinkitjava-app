@@ -1,0 +1,164 @@
+# 🎯 Run Spring Boot Application Locally
+## 🔁 Flow: Clone → Build → Test → Run → Access
+
+---
+
+## ✅ Step 1: Clone the Repository
+
+```bash
+git clone <your-azure-repo-url>
+cd myapp
+```
+
+---
+
+## ✅ Step 2: Verify Prerequisites
+
+```bash
+java -version
+mvn -version
+```
+
+✔ Requirements:
+
+* Java 17 or higher
+* Maven installed
+
+---
+
+## ✅ Step 3: Build the Project
+
+```bash
+mvn clean compile
+```
+
+✔ What this does:
+
+* Downloads dependencies
+* Compiles the application
+
+---
+
+## 🧪 Step 4: Run Test Cases
+
+```bash
+mvn test
+```
+
+✔ Expected result:
+
+```
+Tests run: 21, Failures: 0
+```
+
+---
+
+## 🚀 Step 5: Run the Application
+
+```bash
+mvn spring-boot:run
+```
+
+✔ Expected output:
+
+```
+Tomcat started on port 8080
+Started MyAppApplication
+```
+
+---
+
+## 🌐 Step 6: Access the Application
+
+Open browser:
+
+```
+http://localhost:8080
+```
+
+---
+
+## 🛒 Step 7: Test Application in Browser
+
+### 🏠 Home Page
+
+* Verify UI loads
+* Categories are visible
+
+### 📦 Category Pages
+
+Try:
+
+```
+http://localhost:8080/category/fruits-vegetables
+http://localhost:8080/category/dairy-eggs
+```
+
+✔ Check:
+
+* Products displayed
+* Prices (₹)
+* UI working
+
+---
+
+## 🔁 Alternative Way (Run JAR)
+
+```bash
+mvn clean package
+java -jar target/myapp-1.0.jar
+```
+
+---
+
+## ⚠️ Common Issues & Fixes
+
+### ❌ Port 8080 already in use
+
+✔ Quick Fix:
+
+```properties
+server.port=8081
+```
+
+Then run again:
+
+```bash
+mvn spring-boot:run
+```
+
+---
+
+### ❌ Wrong Directory
+
+```bash
+mvn test   ❌
+```
+
+✔ Fix:
+
+```bash
+cd myapp
+```
+
+---
+
+### ❌ Java Version Issue
+
+✔ Ensure:
+
+```
+Java 17+
+```
+
+---
+
+## 🎯 One-Line Summary
+
+👉 Clone → Build → Test → Run → Open in Browser
+
+---
+
+## 💡 Key Learning
+
+👉 “Spring Boot runs with an embedded server — no need to install Tomcat separately.”
